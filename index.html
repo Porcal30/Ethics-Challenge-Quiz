@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethics Flashcards Study App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900">
+  <div class="max-w-5xl mx-auto px-4 py-8">
+    <header class="mb-8">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+        <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Ethics Flashcards</h1>
+        <p class="mt-2 text-slate-600">Interactive quick-study cards for faster memorization.</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-sm">20 Flashcards</span>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-sm">HTML + JavaScript + Tailwind</span>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-sm">Flip, filter, shuffle, and quiz mode</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid lg:grid-cols-3 gap-6">
+      <aside class="lg:col-span-1">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sticky top-4">
+          <h2 class="text-xl font-semibold mb-4">Study Controls</h2>
+
+          <label class="block text-sm font-medium mb-2">Search</label>
+          <input id="searchInput" type="text" placeholder="Search a topic..."
+            class="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-300" />
+
+          <label class="block text-sm font-medium mt-5 mb-2">Category</label>
+          <select id="categoryFilter" class="w-full rounded-2xl border border-slate-300 px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-slate-300">
+            <option value="All">All Categories</option>
+          </select>
+
+          <div class="grid grid-cols-2 gap-3 mt-5">
+            <button id="shuffleBtn" class="rounded-2xl px-4 py-3 bg-slate-900 text-white font-medium hover:opacity-90 transition">Shuffle</button>
+            <button id="flipBtn" class="rounded-2xl px-4 py-3 bg-slate-200 text-slate-900 font-medium hover:bg-slate-300 transition">Flip Card</button>
+            <button id="prevBtn" class="rounded-2xl px-4 py-3 bg-slate-200 text-slate-900 font-medium hover:bg-slate-300 transition">Previous</button>
+            <button id="nextBtn" class="rounded-2xl px-4 py-3 bg-slate-200 text-slate-900 font-medium hover:bg-slate-300 transition">Next</button>
+          </div>
+
+          <div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-slate-600">Progress</span>
+              <span id="progressText" class="text-sm font-semibold">1 / 20</span>
+            </div>
+            <div class="mt-3 h-3 rounded-full bg-slate-200 overflow-hidden">
+              <div id="progressBar" class="h-full bg-slate-900 rounded-full" style="width: 5%;"></div>
+            </div>
+          </div>
+
+          <div class="mt-5 p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <h3 class="font-semibold text-amber-900">Memory Tricks</h3>
+            <div class="mt-3 space-y-3 text-sm text-amber-900">
+              <div>
+                <p class="font-medium">Filipino Strengths: HFJB</p>
+                <p>Hospitality, Family Orientation, Joy and Humor, Bayanihan</p>
+              </div>
+              <div>
+                <p class="font-medium">Filipino Weaknesses: CNKC</p>
+                <p>Colonial Mentality, Ningas Cogon, Kanya-kanya Syndrome, Crab Mentality</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="lg:col-span-2 space-y-6">
+        <div id="cardContainer" class="relative">
+          <div id="flashcard" class="bg-white rounded-[2rem] shadow-sm border border-slate-200 min-h-[380px] p-8 flex flex-col justify-between cursor-pointer transition-transform duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p id="cardCategory" class="text-sm font-medium text-slate-500">Basic Concepts</p>
+                  <h2 id="cardNumber" class="text-2xl font-bold mt-1">Flashcard 1</h2>
+                </div>
+                <span id="cardSideBadge" class="px-3 py-1 rounded-full bg-slate-100 text-sm font-medium">Question</span>
+              </div>
+
+              <div class="mt-8">
+                <p id="cardPrompt" class="text-sm uppercase tracking-[0.2em] text-slate-400">Q</p>
+                <p id="cardText" class="mt-3 text-2xl leading-relaxed font-semibold">What is Ethics?</p>
+              </div>
+            </div>
+
+            <div class="pt-6 border-t border-slate-200 flex items-center justify-between gap-3">
+              <p class="text-sm text-slate-500">Click the card or use the Flip button.</p>
+              <button id="markKnownBtn" class="rounded-2xl px-4 py-2 bg-emerald-100 text-emerald-800 font-medium hover:bg-emerald-200 transition">Mark Known</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <div>
+              <h3 class="text-xl font-semibold">Quiz Mode</h3>
+              <p class="text-slate-600 text-sm mt-1">Test recall before revealing the answer.</p>
+            </div>
+            <button id="toggleQuizBtn" class="rounded-2xl px-4 py-3 bg-indigo-100 text-indigo-800 font-medium hover:bg-indigo-200 transition">Enable Quiz Mode</button>
+          </div>
+
+          <div class="mt-5 grid md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+              <p class="text-sm text-slate-500">Known Cards</p>
+              <p id="knownCount" class="mt-2 text-3xl font-bold">0</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+              <p class="text-sm text-slate-500">Current Mode</p>
+              <p id="modeText" class="mt-2 text-3xl font-bold">Study</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+          <h3 class="text-xl font-semibold">All Flashcards</h3>
+          <p class="text-slate-600 text-sm mt-1">Jump to any card quickly.</p>
+          <div id="cardList" class="mt-5 grid sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    const flashcards = [
+      { id: 1, category: 'Basic Concepts', q: 'What is Ethics?', a: 'The philosophical study of morality, examining what is right and wrong.' },
+      { id: 2, category: 'Basic Concepts', q: 'What is Morality?', a: 'A person\'s or society\'s beliefs about right and wrong behavior.' },
+      { id: 3, category: 'Basic Concepts', q: 'Difference between Ethics and Morality?', a: 'Ethics = study of moral principles. Morality = actual beliefs and practices about right and wrong.' },
+      { id: 4, category: 'Basic Concepts', q: 'Greek word where Ethics came from?', a: 'Ethos (character or custom).' },
+      { id: 5, category: 'Strengths of the Filipino Character', q: 'What Filipino trait emphasizes strong support among family members?', a: 'Family Orientation.' },
+      { id: 6, category: 'Strengths of the Filipino Character', q: 'What Filipino strength shows generosity and warm welcome to guests?', a: 'Hospitality.' },
+      { id: 7, category: 'Strengths of the Filipino Character', q: 'Which trait helps Filipinos stay positive during hardships?', a: 'Joy and Humor.' },
+      { id: 8, category: 'Strengths of the Filipino Character', q: 'What Filipino value promotes unity and cooperation in communities?', a: 'Bayanihan.' },
+      { id: 9, category: 'Strengths of the Filipino Character', q: 'What Filipino trait promotes harmony and smooth relationships with others?', a: 'Pakikisama / Smooth Interpersonal Relations.' },
+      { id: 10, category: 'Weaknesses of the Filipino Character', q: 'What is Colonial Mentality?', a: 'Belief that foreign culture or products are superior to local ones.' },
+      { id: 11, category: 'Weaknesses of the Filipino Character', q: 'What is Crab Mentality?', a: 'Pulling others down out of envy or competition.' },
+      { id: 12, category: 'Weaknesses of the Filipino Character', q: 'What is Ningas Cogon?', a: 'Starting work with enthusiasm but losing interest quickly.' },
+      { id: 13, category: 'Weaknesses of the Filipino Character', q: 'What is Kanya-Kanya Syndrome?', a: 'A self-centered attitude where people prioritize personal interest over group welfare.' },
+      { id: 14, category: 'Weaknesses of the Filipino Character', q: 'What is Lack of Discipline?', a: 'Failure to follow rules or complete responsibilities properly.' },
+      { id: 15, category: 'Ethical Principles', q: 'What is Integrity?', a: 'Doing the right thing even when no one is watching.' },
+      { id: 16, category: 'Ethical Principles', q: 'What is Honesty?', a: 'Being truthful and fair in actions and decisions.' },
+      { id: 17, category: 'Ethical Principles', q: 'What is Responsibility?', a: 'Being accountable for one\'s actions and decisions.' },
+      { id: 18, category: 'Situation-Based Recall', q: 'A student cheats during an exam. What ethical principle is violated?', a: 'Honesty / Academic Integrity.' },
+      { id: 19, category: 'Situation-Based Recall', q: 'A community helps a family after a disaster. What Filipino value is shown?', a: 'Bayanihan.' },
+      { id: 20, category: 'Situation-Based Recall', q: 'Someone prefers foreign products over local ones. What weakness is this?', a: 'Colonial Mentality.' }
+    ];
+
+    let filteredCards = [...flashcards];
+    let currentIndex = 0;
+    let showAnswer = false;
+    let quizMode = false;
+    const knownCards = new Set();
+
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const flipBtn = document.getElementById('flipBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const flashcardEl = document.getElementById('flashcard');
+    const cardCategory = document.getElementById('cardCategory');
+    const cardNumber = document.getElementById('cardNumber');
+    const cardSideBadge = document.getElementById('cardSideBadge');
+    const cardPrompt = document.getElementById('cardPrompt');
+    const cardText = document.getElementById('cardText');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    const cardList = document.getElementById('cardList');
+    const toggleQuizBtn = document.getElementById('toggleQuizBtn');
+    const modeText = document.getElementById('modeText');
+    const knownCount = document.getElementById('knownCount');
+    const markKnownBtn = document.getElementById('markKnownBtn');
+
+    function populateCategories() {
+      const categories = [...new Set(flashcards.map(card => card.category))];
+      categories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        categoryFilter.appendChild(option);
+      });
+    }
+
+    function applyFilters() {
+      const search = searchInput.value.trim().toLowerCase();
+      const category = categoryFilter.value;
+
+      filteredCards = flashcards.filter(card => {
+        const matchesSearch = !search || [card.q, card.a, card.category].join(' ').toLowerCase().includes(search);
+        const matchesCategory = category === 'All' || card.category === category;
+        return matchesSearch && matchesCategory;
+      });
+
+      currentIndex = 0;
+      showAnswer = false;
+      renderCard();
+      renderCardList();
+    }
+
+    function renderCard() {
+      if (!filteredCards.length) {
+        cardCategory.textContent = 'No Results';
+        cardNumber.textContent = 'Flashcards not found';
+        cardSideBadge.textContent = 'Empty';
+        cardPrompt.textContent = 'INFO';
+        cardText.textContent = 'Try a different search or category.';
+        progressText.textContent = '0 / 0';
+        progressBar.style.width = '0%';
+        return;
+      }
+
+      const card = filteredCards[currentIndex];
+      cardCategory.textContent = card.category;
+      cardNumber.textContent = `Flashcard ${card.id}`;
+      cardSideBadge.textContent = showAnswer ? 'Answer' : 'Question';
+      cardPrompt.textContent = showAnswer ? 'A' : 'Q';
+      cardText.textContent = showAnswer ? card.a : card.q;
+      progressText.textContent = `${currentIndex + 1} / ${filteredCards.length}`;
+      progressBar.style.width = `${((currentIndex + 1) / filteredCards.length) * 100}%`;
+      knownCount.textContent = knownCards.size;
+    }
+
+    function renderCardList() {
+      cardList.innerHTML = '';
+      filteredCards.forEach((card, index) => {
+        const button = document.createElement('button');
+        button.className = `text-left rounded-2xl border p-4 transition hover:-translate-y-0.5 ${index === currentIndex ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}`;
+        button.innerHTML = `
+          <p class="text-xs ${index === currentIndex ? 'text-slate-300' : 'text-slate-500'}">${card.category}</p>
+          <p class="mt-2 font-semibold">#${card.id}</p>
+          <p class="mt-1 text-sm line-clamp-3">${card.q}</p>
+        `;
+        button.addEventListener('click', () => {
+          currentIndex = index;
+          showAnswer = false;
+          renderCard();
+          renderCardList();
+        });
+        cardList.appendChild(button);
+      });
+    }
+
+    function flipCard() {
+      if (!filteredCards.length) return;
+      showAnswer = !showAnswer;
+      renderCard();
+    }
+
+    function nextCard() {
+      if (!filteredCards.length) return;
+      currentIndex = (currentIndex + 1) % filteredCards.length;
+      showAnswer = false;
+      renderCard();
+      renderCardList();
+    }
+
+    function prevCard() {
+      if (!filteredCards.length) return;
+      currentIndex = (currentIndex - 1 + filteredCards.length) % filteredCards.length;
+      showAnswer = false;
+      renderCard();
+      renderCardList();
+    }
+
+    function shuffleCards() {
+      for (let i = filteredCards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredCards[i], filteredCards[j]] = [filteredCards[j], filteredCards[i]];
+      }
+      currentIndex = 0;
+      showAnswer = false;
+      renderCard();
+      renderCardList();
+    }
+
+    function toggleQuizMode() {
+      quizMode = !quizMode;
+      modeText.textContent = quizMode ? 'Quiz' : 'Study';
+      toggleQuizBtn.textContent = quizMode ? 'Disable Quiz Mode' : 'Enable Quiz Mode';
+      toggleQuizBtn.className = quizMode
+        ? 'rounded-2xl px-4 py-3 bg-indigo-700 text-white font-medium hover:opacity-90 transition'
+        : 'rounded-2xl px-4 py-3 bg-indigo-100 text-indigo-800 font-medium hover:bg-indigo-200 transition';
+    }
+
+    function markKnown() {
+      if (!filteredCards.length) return;
+      knownCards.add(filteredCards[currentIndex].id);
+      knownCount.textContent = knownCards.size;
+      nextCard();
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    categoryFilter.addEventListener('change', applyFilters);
+    shuffleBtn.addEventListener('click', shuffleCards);
+    flipBtn.addEventListener('click', flipCard);
+    nextBtn.addEventListener('click', nextCard);
+    prevBtn.addEventListener('click', prevCard);
+    flashcardEl.addEventListener('click', flipCard);
+    toggleQuizBtn.addEventListener('click', toggleQuizMode);
+    markKnownBtn.addEventListener('click', markKnown);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextCard();
+      if (e.key === 'ArrowLeft') prevCard();
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    populateCategories();
+    renderCard();
+    renderCardList();
+  </script>
+</body>
+</html>
